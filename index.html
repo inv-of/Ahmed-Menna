@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title> دعوة زفاف احمد و منه</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      height:100vh;
+      overflow:hidden;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      background:
+      linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+      url("background.jpg");
+
+      background-size:cover;
+      background-position:center;
+
+      font-family:'Cairo', sans-serif;
+      position:relative;
+    }
+
+    /* ================= FLOATING ICONS ================= */
+
+    .floating-icons{
+      position:absolute;
+      inset:0;
+      overflow:hidden;
+      pointer-events:none;
+    }
+
+    .floating-icons span{
+      position:absolute;
+      bottom:-100px;
+      color:rgba(255,255,255,0.18);
+      font-size:24px;
+      animation:float 15s linear infinite;
+    }
+
+    .floating-icons span:nth-child(1){
+      left:10%;
+      animation-duration:12s;
+    }
+
+    .floating-icons span:nth-child(2){
+      left:25%;
+      animation-duration:18s;
+    }
+
+    .floating-icons span:nth-child(3){
+      left:45%;
+      animation-duration:14s;
+    }
+
+    .floating-icons span:nth-child(4){
+      left:65%;
+      animation-duration:20s;
+    }
+
+    .floating-icons span:nth-child(5){
+      left:85%;
+      animation-duration:16s;
+    }
+
+    /* ================= CONTAINER ================= */
+
+    .container{
+      text-align:center;
+      z-index:2;
+      animation:fadeIn 1.5s ease;
+    }
+
+    .title{
+      color:#f8fafc;
+      font-size:30px;
+      letter-spacing:2px;
+      margin-bottom:45px;
+      text-shadow:0 0 15px rgba(0,0,0,0.5);
+      font-weight:600;
+    }
+
+    .subtitle{
+      color:#cbd5e1;
+      font-size:15px;
+      letter-spacing:1px;
+      margin-top:25px;
+      line-height:2;
+    }
+
+    /* ================= ENVELOPE ================= */
+
+    .envelope-wrapper{
+      position:relative;
+      width:390px;
+      height:250px;
+      cursor:pointer;
+      transition:0.6s;
+      perspective:1200px;
+      margin:auto;
+    }
+
+    .envelope-wrapper:hover{
+      transform:translateY(-10px) scale(1.02);
+    }
+
+    .envelope{
+      position:relative;
+      width:100%;
+      height:100%;
+    }
+
+    /* Main Envelope */
+
+    .base{
+      position:absolute;
+      width:100%;
+      height:100%;
+      border-radius:14px;
+
+      background:
+      linear-gradient(145deg,#334155,#0f172a);
+
+      overflow:hidden;
+
+      box-shadow:
+      0 25px 45px rgba(0,0,0,0.45),
+      inset 0 0 25px rgba(255,255,255,0.05);
+    }
+
+    /* Left Fold */
+
+    .left{
+      position:absolute;
+      width:50%;
+      height:100%;
+      left:0;
+      top:0;
+
+      background:#475569;
+
+      clip-path:polygon(0 0,100% 50%,0 100%);
+    }
+
+    /* Right Fold */
+
+    .right{
+      position:absolute;
+      width:50%;
+      height:100%;
+      right:0;
+      top:0;
+
+      background:#1e293b;
+
+      clip-path:polygon(100% 0,0 50%,100% 100%);
+    }
+
+    /* Bottom Fold */
+
+    .bottom{
+      position:absolute;
+      width:100%;
+      height:58%;
+      bottom:0;
+
+      background:#64748b;
+
+      clip-path:polygon(0 100%,50% 0,100% 100%);
+      z-index:2;
+    }
+
+    /* Top Flap */
+
+    .flap{
+      position:absolute;
+      width:100%;
+      height:58%;
+      top:0;
+      left:0;
+
+      background:
+      linear-gradient(145deg,#475569,#0f172a);
+
+      clip-path:polygon(0 0,50% 100%,100% 0);
+
+      transform-origin:top;
+      transition:0.9s ease;
+
+      z-index:10;
+
+      box-shadow:
+      0 5px 12px rgba(0,0,0,0.25);
+    }
+
+    /* Seal */
+
+    .seal{
+      position:absolute;
+      width:68px;
+      height:68px;
+      border-radius:50%;
+
+      background:
+      radial-gradient(circle at top,#d1d5db,#6b7280);
+
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+
+      z-index:20;
+
+      box-shadow:
+      inset 0 4px 10px rgba(255,255,255,0.2),
+      0 6px 15px rgba(0,0,0,0.35);
+
+      transition:0.5s;
+    }
+
+    .seal::before{
+      content:"✦";
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+      color:#f8fafc;
+      font-size:24px;
+    }
+
+    /* Open Animation */
+
+    .open .flap{
+      transform:rotateX(180deg);
+    }
+
+    .open .seal{
+      opacity:0;
+      transform:translate(-50%,-50%) scale(0.5);
+    }
+
+    /* Glow */
+
+    .envelope-wrapper::after{
+      content:"";
+      position:absolute;
+      width:120%;
+      height:120%;
+      top:-10%;
+      left:-10%;
+      border-radius:20px;
+      background:rgba(255,255,255,0.04);
+      filter:blur(45px);
+      z-index:-1;
+    }
+
+    /* ================= ANIMATIONS ================= */
+
+    @keyframes float{
+
+      0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+      }
+
+      10%{
+        opacity:1;
+      }
+
+      100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+      }
+
+    }
+
+    @keyframes fadeIn{
+
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+
+    }
+
+    /* ================= MOBILE ================= */
+
+    @media(max-width:768px){
+
+      .envelope-wrapper{
+        width:300px;
+        height:210px;
+      }
+
+      .title{
+        font-size:22px;
+      }
+
+      .subtitle{
+        font-size:13px;
+      }
+
+      .seal{
+        width:58px;
+        height:58px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Floating Icons -->
+
+  <div class="floating-icons">
+
+    <span>❀</span>
+    <span>❤</span>
+    <span>❀</span>
+    <span>❤</span>
+    <span>❀</span>
+
+  </div>
+
+  <!-- Main Content -->
+
+  <div class="container">
+
+    <div class="title">
+      افتح الدعوة
+    </div>
+
+    <div class="envelope-wrapper" id="envelope">
+
+      <div class="envelope">
+
+        <div class="base"></div>
+
+        <div class="left"></div>
+
+        <div class="right"></div>
+
+        <div class="bottom"></div>
+
+        <div class="flap"></div>
+
+        <div class="seal"></div>
+
+      </div>
+
+    </div>
+
+    <div class="subtitle">
+      اضغط على الظرف <br>
+      للمتابعة
+    </div>
+
+  </div>
+
+  <!-- Script -->
+
+  <script>
+
+    const envelope = document.getElementById("envelope");
+
+    envelope.addEventListener("click", () => {
+
+      envelope.classList.add("open");
+
+      setTimeout(() => {
+
+        window.location.href = "main.html";
+
+      }, 750);
+
+    });
+
+  </script>
+
+</body>
+</html>

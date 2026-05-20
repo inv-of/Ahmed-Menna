@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>دعوة زفاف احمد و منه</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#F4EDD3;
+      color:#4C585B;
+      font-family:'Cairo', sans-serif;
+      overflow-x:hidden;
+    }
+
+    section{
+      width:100%;
+      padding:100px 20px;
+      position:relative;
+      overflow:hidden;
+
+      opacity:0;
+      transform:translateY(60px);
+      transition:all 0.8s ease;
+    }
+
+    section.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    h2{
+      text-align:center;
+      font-size:42px;
+      margin-bottom:25px;
+      color:#4C585B;
+      font-weight:700;
+    }
+
+    /* ================= FLOATING ICONS ================= */
+
+    .floating-icons{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+    }
+
+    .floating-icons span{
+      position:absolute;
+      bottom:-100px;
+      color:rgba(76,88,91,0.12);
+      font-size:22px;
+      animation:float 16s linear infinite;
+    }
+
+    .floating-icons span:nth-child(1){
+      left:10%;
+      animation-duration:12s;
+    }
+
+    .floating-icons span:nth-child(2){
+      left:25%;
+      animation-duration:17s;
+    }
+
+    .floating-icons span:nth-child(3){
+      left:45%;
+      animation-duration:14s;
+    }
+
+    .floating-icons span:nth-child(4){
+      left:65%;
+      animation-duration:19s;
+    }
+
+    .floating-icons span:nth-child(5){
+      left:85%;
+      animation-duration:15s;
+    }
+
+    /* ================= HERO ================= */
+
+    .hero{
+      min-height:100vh;
+
+      background:
+      linear-gradient(rgba(244,237,211,0.78), rgba(244,237,211,0.78)),
+      url("background.jpg");
+
+      background-size:cover;
+      background-position:center;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+    }
+
+    .hero-content{
+      background:rgba(255,255,255,0.35);
+
+      padding:60px 40px;
+
+      border-radius:30px;
+
+      backdrop-filter:blur(8px);
+
+      border:1px solid rgba(255,255,255,0.4);
+
+      animation:fadeUp 1.5s ease;
+
+      max-width:800px;
+
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .couple{
+      font-family:'Great Vibes', cursive;
+      font-size:90px;
+      color:#4C585B;
+      margin-bottom:20px;
+    }
+
+    .hero-text{
+      font-size:24px;
+      color:#5d6a6e;
+      line-height:2;
+    }
+
+    .date{
+      margin-top:30px;
+      font-size:28px;
+      font-weight:600;
+      color:#7E99A3;
+      line-height:2;
+    }
+
+    /* ================= COUNTDOWN ================= */
+
+    .countdown{
+      background:#A5BFCC;
+      text-align:center;
+    }
+
+    .countdown-container{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:25px;
+      margin-top:50px;
+    }
+
+    .count-box{
+      width:180px;
+      padding:35px 20px;
+      border-radius:25px;
+
+      background:
+      linear-gradient(145deg,#F4EDD3,#dfe6e9);
+
+      transition:0.5s;
+
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .count-box:hover{
+      transform:translateY(-10px) scale(1.03);
+    }
+
+    .count-box h3{
+      font-size:60px;
+      color:#4C585B;
+      margin-bottom:10px;
+    }
+
+    .count-box span{
+      font-size:18px;
+      color:#7E99A3;
+    }
+
+    /* ================= LOCATION ================= */
+
+    .location{
+      background:#F4EDD3;
+      text-align:center;
+    }
+
+    .location-text{
+      font-size:24px;
+      color:#5d6a6e;
+      line-height:2;
+      margin-bottom:40px;
+    }
+
+    .map{
+      max-width:950px;
+      margin:auto;
+      overflow:hidden;
+      border-radius:25px;
+
+      box-shadow:0 15px 35px rgba(0,0,0,0.1);
+    }
+
+    iframe{
+      width:100%;
+      height:450px;
+      border:0;
+    }
+
+    /* ================= KIDS ================= */
+
+    .kids{
+      position:relative;
+      text-align:center;
+
+      background:
+      linear-gradient(rgba(126,153,163,0.75), rgba(126,153,163,0.75)),
+      url("kids-bg.jpg");
+
+      background-size:cover;
+      background-position:center;
+    }
+
+    .kids-box{
+      max-width:850px;
+      margin:auto;
+
+      background:rgba(255,255,255,0.2);
+
+      border-radius:30px;
+
+      padding:50px 35px;
+
+      backdrop-filter:blur(5px);
+
+      line-height:2.2;
+
+      font-size:28px;
+
+      color:#F4EDD3;
+
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .kids-box span{
+      font-size:45px;
+      display:block;
+      margin-bottom:20px;
+    }
+
+    /* ================= STARS ================= */
+
+    .stars{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      z-index:1;
+    }
+
+    .kids-box,
+    .kids h2{
+      position:relative;
+      z-index:2;
+    }
+
+    .stars span{
+      position:absolute;
+      color:rgba(255,255,255,0.7);
+      font-size:18px;
+      animation:twinkle 2.5s infinite ease-in-out;
+    }
+
+    .stars span:nth-child(1){top:15%; left:10%; animation-delay:0s;}
+    .stars span:nth-child(2){top:30%; left:25%; animation-delay:0.3s;}
+    .stars span:nth-child(3){top:50%; left:40%; animation-delay:0.6s;}
+    .stars span:nth-child(4){top:20%; left:60%; animation-delay:0.9s;}
+    .stars span:nth-child(5){top:60%; left:70%; animation-delay:1.2s;}
+    .stars span:nth-child(6){top:40%; left:85%; animation-delay:1.5s;}
+    .stars span:nth-child(7){top:70%; left:15%; animation-delay:1.8s;}
+
+    /* ================= MESSAGE ================= */
+
+    .message{
+      background:#F4EDD3;
+      text-align:center;
+      position:relative;
+    }
+
+    .bg-love{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:0;
+    }
+
+    .message-content,
+    .message h2,
+    .signature{
+      position:relative;
+      z-index:2;
+    }
+
+    .bg-love span{
+      position:absolute;
+      bottom:-50px;
+      font-size:22px;
+      opacity:0.18;
+      animation:floatLove 12s linear infinite;
+    }
+
+    .bg-love span:nth-child(1){left:10%; animation-duration:10s;}
+    .bg-love span:nth-child(2){left:20%; animation-duration:14s;}
+    .bg-love span:nth-child(3){left:35%; animation-duration:12s;}
+    .bg-love span:nth-child(4){left:50%; animation-duration:16s;}
+    .bg-love span:nth-child(5){left:65%; animation-duration:11s;}
+    .bg-love span:nth-child(6){left:80%; animation-duration:15s;}
+    .bg-love span:nth-child(7){left:90%; animation-duration:13s;}
+
+    .message-content{
+      max-width:850px;
+      margin:auto;
+      line-height:2.3;
+      font-size:28px;
+      color:#4C585B;
+    }
+
+    .signature{
+      margin-top:40px;
+      font-family:'Great Vibes', cursive;
+      font-size:70px;
+      color:#7E99A3;
+    }
+
+    .h2{
+      color:#7E99A3;
+      font-family:'Great Vibes', cursive;
+    }
+
+    /* ================= ANIMATIONS ================= */
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+      }
+
+      10%{
+        opacity:1;
+      }
+
+      100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+      }
+    }
+
+    @keyframes floatLove{
+      0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+      }
+
+      10%{
+        opacity:0.3;
+      }
+
+      100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+      }
+    }
+
+    @keyframes twinkle{
+      0%, 100%{
+        opacity:0.2;
+        transform:scale(0.8) rotate(0deg);
+      }
+
+      50%{
+        opacity:1;
+        transform:scale(1.3) rotate(20deg);
+      }
+    }
+
+    /* ================= MOBILE ================= */
+
+    @media(max-width:768px){
+
+      section{
+        padding:80px 18px;
+      }
+
+      h2{
+        font-size:30px;
+      }
+
+      .couple{
+        font-size:60px;
+      }
+
+      .hero-text{
+        font-size:18px;
+      }
+
+      .date{
+        font-size:22px;
+      }
+
+      .hero-content{
+        padding:40px 25px;
+      }
+
+      .count-box{
+        width:140px;
+        padding:25px 15px;
+      }
+
+      .count-box h3{
+        font-size:42px;
+      }
+
+      .count-box span{
+        font-size:15px;
+      }
+
+      .location-text{
+        font-size:20px;
+      }
+
+      iframe{
+        height:320px;
+      }
+
+      .kids-box{
+        font-size:22px;
+        padding:40px 25px;
+      }
+
+      .kids-box span{
+        font-size:35px;
+      }
+
+      .message-content{
+        font-size:22px;
+      }
+
+      .signature{
+        font-size:50px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= HERO ================= -->
+
+  <section class="hero">
+
+    <div class="floating-icons">
+      <span>❤</span>
+      <span>❀</span>
+      <span>❤</span>
+      <span>❀</span>
+      <span>❤</span>
+    </div>
+
+    <div class="hero-content">
+
+      <div class="couple">
+        احمد & منه الله
+      </div>
+
+      <div class="hero-text">
+        يتشرفان بدعوتكم لحضور حفل زفافهما
+      </div>
+
+      <div class="date">
+        الجمعة 5 يونيو 2026 <br>
+        الساعة 8:00 مساءً
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ================= COUNTDOWN ================= -->
+
+  <section class="countdown">
+
+    <h2>
+أقرب مما نتخيل🕊️ </h2>
+
+    <div class="countdown-container">
+
+      <div class="count-box">
+        <h3 id="days">00</h3>
+        <span>يوم</span>
+      </div>
+
+      <div class="count-box">
+        <h3 id="hours">00</h3>
+        <span>ساعة</span>
+      </div>
+
+      <div class="count-box">
+        <h3 id="minutes">00</h3>
+        <span>دقيقة</span>
+      </div>
+
+      <div class="count-box">
+        <h3 id="seconds">00</h3>
+        <span>ثانية</span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ================= LOCATION ================= -->
+
+  <section class="location">
+
+    <h2>
+وجهتنا إلى ليلة لا تُنسى 
+   </h2>
+
+    <div class="location-text">
+      قاعات الحياه <br>
+      القاعة رقم - 2
+    </div>
+
+    <div class="map">
+
+      <iframe
+        src="https://www.google.com/maps?q=31.2676406,30.0301878&z=17&output=embed"
+        loading="lazy"
+        allowfullscreen="">
+      </iframe>
+
+    </div>
+
+  </section>
+
+  <!-- ================= KIDS ================= -->
+
+  <section class="kids">
+
+    <div class="stars">
+      <span>✦</span>
+      <span>✧</span>
+      <span>✦</span>
+      <span>✧</span>
+      <span>✦</span>
+      <span>✧</span>
+      <span>✦</span>
+    </div>
+
+    <h2 style="color:#F4EDD3;">
+      الملائكة الصغار
+    </h2>
+
+    <div class="kids-box">
+
+      <span>🌙 ✨</span>
+
+      حفاظًا على راحة أطفالكم <br>
+      نتمنى لهم نومًا هادئًا في المنزل ❤️
+
+    </div>
+
+  </section>
+
+  <!-- ================= MESSAGE ================= -->
+
+  <section class="message">
+
+    <div class="bg-love">
+      <span>❤</span>
+      <span>❀</span>
+      <span>❤</span>
+      <span>❀</span>
+      <span>❤</span>
+      <span>❀</span>
+      <span>❤</span>
+    </div>
+
+    <h2 class="h2">
+      بِسْمِ خالق الحب نبدأ دعوتنا إليكم
+    </h2>
+
+    <div class="message-content">
+
+      بكل الحب والسعادة <br>
+      يسعدنا حضوركم ومشاركتكم لنا <br>
+      أجمل لحظات العمر
+
+      <br><br>
+
+      وجودكم بيننا سيجعل هذا اليوم <br>
+      أكثر جمالًا وبهجة وذكرى لا تُنسى
+
+      <div class="signature">
+        احمد & منه الله
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ================= SCRIPT ================= -->
+
+  <script>
+
+    /* ================= COUNTDOWN ================= */
+
+    const weddingDate = new Date("June 5, 2026 20:00:00").getTime();
+
+    const countdown = setInterval(function(){
+
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+
+      document.getElementById("days").innerHTML =
+      Math.floor(distance / (1000 * 60 * 60 * 24));
+
+      document.getElementById("hours").innerHTML =
+      Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+      document.getElementById("minutes").innerHTML =
+      Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+      document.getElementById("seconds").innerHTML =
+      Math.floor((distance % (1000 * 60)) / 1000);
+
+    },1000);
+
+    /* ================= SCROLL REVEAL ================= */
+
+    const sections = document.querySelectorAll("section");
+
+    const observer = new IntersectionObserver((entries) => {
+
+      entries.forEach(entry => {
+
+        if(entry.isIntersecting){
+          entry.target.classList.add("show");
+        }
+
+      });
+
+    }, {
+      threshold:0.15
+    });
+
+    sections.forEach(sec => {
+      observer.observe(sec);
+    });
+
+  </script>
+
+</body>
+</html>
